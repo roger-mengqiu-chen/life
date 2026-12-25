@@ -5,13 +5,13 @@
     <div style="display: block;
                 box-sizing: border-box;
                 height: 80%;
-                width: 80vw;">
+                width: 100%;">
         <div id="usageChart"></div>
     </div>
     <div style="display: block;
                 box-sizing: border-box;
                 height: 80%;
-                width: 80vw">
+                width: 100%">
         <div id="costChart"></div>
     </div>
   </div>
@@ -26,8 +26,10 @@
     const costData = costChart.data;
     const costLayout = costChart.layout;
 
-    Plotly.newPlot('usageChart', usageData, usageLayout);
-    Plotly.newPlot('costChart', costData, costLayout);
+    const responsiveConfig = {responsive: true};
+
+    Plotly.newPlot('usageChart', usageData, usageLayout, responsiveConfig);
+    Plotly.newPlot('costChart', costData, costLayout, responsiveConfig);
   </script>
 {{ block.super }}
 {% endblock %}

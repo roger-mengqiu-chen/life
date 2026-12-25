@@ -5,7 +5,7 @@
     <div style="display: block;
                 box-sizing: border-box;
                 height: 500px;
-                width: 80vw;">
+                width: 100%;">
       <div id="investmentChart"></div>
     </div>
   </div>
@@ -16,7 +16,7 @@
     const investmentData = investmentChart.data;
     const investmentLayout = investmentChart.layout;
 
-    Plotly.newPlot('investmentChart', investmentData, investmentLayout);
+    Plotly.newPlot('investmentChart', investmentData, investmentLayout, {responsive: true});
 
   </script>
 

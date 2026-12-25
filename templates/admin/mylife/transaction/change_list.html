@@ -9,12 +9,12 @@
     <h2>{{ expense }}</h2>
     <div>
         <div style="display: block;
-                    width: 80vw;
+                    width: 100%;
                     box-sizing: border-box;">
             <div id="myExpenseChart"></div>
         </div>
         <div style="display: block;
-                    width: 80vw;
+                    width: 100%;
                     box-sizing: border-box;">
             <div id="myIncomeChart"></div>
         </div>
@@ -30,8 +30,10 @@
         const incomeData = incomeChart.data;
         const incomeLayout = incomeChart.layout;
 
-        Plotly.newPlot('myExpenseChart', expenseData, expenseLayout);
-        Plotly.newPlot('myIncomeChart', incomeData, incomeLayout);
+        const responsiveConfig = {responsive: true};
+
+        Plotly.newPlot('myExpenseChart', expenseData, expenseLayout, responsiveConfig);
+        Plotly.newPlot('myIncomeChart', incomeData, incomeLayout, responsiveConfig);
     </script>
 
     {{ block.super }}
